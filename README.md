@@ -14,7 +14,7 @@
   <a href="https://github.com/vaproh/castle-solver/actions/workflows/release.yml"><img alt="Release" src="https://github.com/vaproh/castle-solver/actions/workflows/release.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/vaproh/castle-solver"></a>
   <a href="https://github.com/vaproh/castle-solver/pkgs/container/castle-solver"><img alt="GHCR" src="https://img.shields.io/badge/ghcr.io-castle--solver-2496ED?logo=docker&logoColor=white"></a>
-  <img alt="Node >= 20" src="https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white">
+  <img alt="Node 20+" src="https://img.shields.io/badge/node-20%2B-339933?logo=node.js&logoColor=white">
   <img alt="Playwright" src="https://img.shields.io/badge/playwright-1.62-2EAD33?logo=playwright&logoColor=white">
   <img alt="gRPC" src="https://img.shields.io/badge/gRPC-1.85-244c5a?logo=google&logoColor=white">
 </p>
