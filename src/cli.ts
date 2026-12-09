@@ -82,16 +82,11 @@ program
         };
 
     try {
-      const summary = await runBatch(
-        loginFn,
-        selected,
-        {
-          outDir: opts.out,
-          delayMs: intOr(opts.delay, 5000),
-          browser,
-        },
-        (line) => console.error(line),
-      );
+      const summary = await runBatch(loginFn, selected, {
+        outDir: opts.out,
+        delayMs: intOr(opts.delay, 5000),
+        browser,
+      });
       console.log(`done: ${summary.results.length} attempted, ${summary.cookies.length} live`);
     } finally {
       client?.close();

@@ -13,7 +13,7 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Changed
 
-- Progress lines no longer print the login or the status message; they print only the count and the status. This clears the CodeQL `js/clear-text-logging` alerts.
+- Per-account progress logging was removed; the CLI prints only a final count and the results CSV carries the details. This clears the CodeQL `js/clear-text-logging` alerts.
 - GitHub Actions are pinned to current majors (`checkout@v7`, `setup-node@v7`, `action-gh-release@v3`).
 - Dependabot is disabled to keep the branch list clean; update dependencies deliberately.
 

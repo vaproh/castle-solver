@@ -22,12 +22,7 @@ export type LoginFn = (
  * Run a batch sequentially. It stops on LIMITED/RATE_LIMITED, writes the
  * cookie JSON/TXT and the results CSV, and returns everything it attempted.
  */
-export async function runBatch(
-  fn: LoginFn,
-  pairs: Pair[],
-  opts: RunOptions,
-  log: (line: string) => void = () => {},
-): Promise<RunSummary> {
+export async function runBatch(fn: LoginFn, pairs: Pair[], opts: RunOptions): Promise<RunSummary> {
   const results: BatchResult[] = [];
   const cookies: Cookie[] = [];
 
@@ -49,9 +44,7 @@ export async function runBatch(
         twid: result.twid,
       });
     }
-    log(`${i + 1}/${pairs.length} => ${result.status}`);
     if (result.status === STATUS.LIMITED || result.status === STATUS.RATE_LIMITED) {
-      log('stopping: X limited this client/IP');
       break;
     }
     if (i < pairs.length - 1 && opts.delayMs > 0) {

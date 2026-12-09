@@ -66,13 +66,7 @@ If it fails, the `serve` process is not running or is bound to another port. Use
 
 ## Logs
 
-The service prints only its bind line. Batch progress goes to stderr, one line per account:
-
-```text
-3/10 => CODE_REQUIRED
-```
-
-No passwords or tokens are printed.
+The service prints only its bind line. The CLI prints a final count; per-account details are in `results-*.csv`. No passwords or tokens are printed.
 
 ## Still stuck?
 
