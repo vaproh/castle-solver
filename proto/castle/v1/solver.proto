@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package castle.v1;
+
+option go_package = "github.com/vaproh/castle-solver/gen/castle/v1;castlev1";
+
+// CastleSolver is a browser-driven solver for Castle-gated logins.
+//
+// It does not forge a Castle token. It drives a real Chrome through the
+// login form, lets the real Castle SDK run in a real browser, and returns the
+// resulting session cookies. That is the only part that reliably passes X's
+// device assessment today.
+service CastleSolver {
+  // Login drives one account through the Castle-gated login flow.
+  rpc Login(LoginRequest) returns (LoginResponse);
+
+  // Health reports whether the service is up and which version is running.
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+message LoginRequest {
+  // Username, email address, or phone number.
+  string login = 1;
+
+  // Account password. Never logged by the service.
+  string password = 2;
+
+  // Optional HTTP proxy, e.g. http://user:pass@host:port.
+  string proxy = 3;
+
+  // Run Chrome with a visible window. Empty/false means headless, which is
+  // the tested default. Set this only when you need to watch the flow.
+  bool headed = 4;
+
+  // Chrome/Chromium binary. Empty uses the server default.
+  string chrome_path = 5;
+
+  // Per-login budget in seconds. Zero uses the server default.
+  int32 timeout_seconds = 6;
+}
+
+message LoginResponse {
+  // OK, CODE_REQUIRED, BAD_PASSWORD, NOT_FOUND, LIMITED, SUSPENDED,
+  // RATE_LIMITED, UNKNOWN, or ERROR.
+  string status = 1;
+
+  // Session cookies, present only when status is OK.
+  string auth_token = 2;
+  string ct0 = 3;
+  string twid = 4;
+
+  // Human-readable detail; never contains the password or tokens.
+  string message = 5;
+
+  // First part of the page text, useful for diagnosing an unknown result.
+  string snippet = 6;
+
+  // Wall-clock time spent on this login.
+  int64 elapsed_ms = 7;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  string status = 1;  // "ok"
+  string version = 2;
+}

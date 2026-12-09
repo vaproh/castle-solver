@@ -1,0 +1,9 @@
+services:
+  castle-solver:
+    build: .
+    ports:
+      - '50051:50051'
+    environment:
+      CASTLE_SOLVER_NO_SANDBOX: '1'
+    command: ['serve', '--listen', '0.0.0.0:50051', '--workers', '1']
+    restart: unless-stopped

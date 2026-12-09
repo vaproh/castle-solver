@@ -1,0 +1,51 @@
+name: Feature request
+description: Suggest an improvement to the CLI, the gRPC service or the browser engine.
+title: '[feature] '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep the project free, portable and focused on Castle-gated logins.
+        Paid solver integrations and 2FA solving are out of scope.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that is hard today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The smallest change that solves it.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Browser / login engine
+        - CSV / skip
+        - CLI
+        - gRPC / proto
+        - Docker / packaging
+        - Docs
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This does not require a paid Castle solver.
+          required: true
+        - label: This is for authorized testing.
+          required: true

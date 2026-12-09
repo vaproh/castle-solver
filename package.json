@@ -1,0 +1,80 @@
+{
+  "name": "castle-solver",
+  "version": "0.1.0",
+  "description": "Portable, invisible Playwright solver for Castle-gated logins. gRPC service + CLI.",
+  "license": "MIT",
+  "author": "vaproh",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "castle-solver": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "proto",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "castle",
+    "castle-io",
+    "twitter",
+    "x",
+    "login",
+    "authentication",
+    "playwright",
+    "headless-chrome",
+    "anti-bot",
+    "cookies",
+    "grpc",
+    "typescript",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vaproh/castle-solver.git"
+  },
+  "homepage": "https://github.com/vaproh/castle-solver",
+  "bugs": {
+    "url": "https://github.com/vaproh/castle-solver/issues"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js serve",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepublishOnly": "npm run build",
+    "test:integration": "CASTLE_SOLVER_INTEGRATION=1 vitest run"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.0",
+    "@grpc/proto-loader": "^0.8.0",
+    "commander": "^13.1.0",
+    "playwright": "^1.62.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "eslint": "^9.37.0",
+    "prettier": "^3.6.2",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.45.0",
+    "vitest": "^3.2.4"
+  }
+}

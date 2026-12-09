@@ -1,0 +1,73 @@
+name: Bug report
+description: Something is broken or a status is wrong.
+title: '[bug] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste passwords, cookies, auth tokens or CUIDs.**
+        A status and a redacted snippet are enough. For security issues, use
+        [the private advisory flow](https://github.com/vaproh/castle-solver/security/advisories/new).
+
+  - type: input
+    id: version
+    attributes:
+      label: castle-solver version
+      placeholder: '0.1.0'
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: 'Ubuntu 24.04, Node 22, Chrome 157, headless'
+    validations:
+      required: true
+
+  - type: input
+    id: proxy
+    attributes:
+      label: Proxy
+      description: Direct or the proxy type/region. Never include credentials.
+      placeholder: 'direct'
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The status, the message and a redacted snippet.
+      placeholder: |
+        status: UNKNOWN
+        message: unrecognized page
+        snippet: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The command with the pair redacted.
+      placeholder: |
+        node dist/cli.js login --local --in pairs.csv --limit 1
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Checks
+      options:
+        - label: I removed every password, cookie, token and CUID from this report.
+          required: true
+        - label: I am testing an account I own or have permission to test.
+          required: true

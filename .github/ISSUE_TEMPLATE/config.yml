@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/vaproh/castle-solver#documentation
+    about: Architecture, gRPC, CLI and troubleshooting.
+  - name: Security report
+    url: https://github.com/vaproh/castle-solver/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue.
