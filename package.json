@@ -1,6 +1,6 @@
 {
   "name": "castle-solver",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Portable, invisible Playwright solver for Castle-gated logins. gRPC service + CLI.",
   "license": "MIT",
   "author": "vaproh",

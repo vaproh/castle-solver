@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
+### Added
+
+- GHCR Docker publishing from CI: `ghcr.io/vaproh/castle-solver` with `latest`, `main`, `0.1` and `0.1.1` tags.
+- Release notes are now written into every GitHub Release from `CHANGELOG.md`.
+
+### Changed
+
+- Progress lines no longer print the login or the status message; they print only the count and the status. This clears the CodeQL `js/clear-text-logging` alerts.
+- GitHub Actions are pinned to current majors (`checkout@v7`, `setup-node@v7`, `action-gh-release@v3`).
+- Dependabot is disabled to keep the branch list clean; update dependencies deliberately.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added
@@ -20,5 +33,6 @@ All notable changes to this project are documented here. The format is based on 
 - Unit tests for CSV parsing, skip filtering, status classification and batch output.
 - CI on Node 20 and 22, CodeQL, Dependabot and a tag-driven GitHub Release workflow.
 
-[Unreleased]: https://github.com/vaproh/castle-solver/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/vaproh/castle-solver/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/vaproh/castle-solver/releases/tag/v0.1.1
 [0.1.0]: https://github.com/vaproh/castle-solver/releases/tag/v0.1.0

@@ -69,7 +69,7 @@ If it fails, the `serve` process is not running or is bound to another port. Use
 The service prints only its bind line. Batch progress goes to stderr, one line per account:
 
 ```text
-3/10 your_handle => CODE_REQUIRED :: password accepted; X requires a security code
+3/10 => CODE_REQUIRED
 ```
 
 No passwords or tokens are printed.

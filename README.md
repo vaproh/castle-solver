@@ -13,6 +13,7 @@
   <a href="https://github.com/vaproh/castle-solver/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/vaproh/castle-solver/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/vaproh/castle-solver/actions/workflows/release.yml"><img alt="Release" src="https://github.com/vaproh/castle-solver/actions/workflows/release.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/vaproh/castle-solver"></a>
+  <a href="https://github.com/vaproh/castle-solver/pkgs/container/castle-solver"><img alt="GHCR" src="https://img.shields.io/badge/ghcr.io-castle--solver-2496ED?logo=docker&logoColor=white"></a>
   <img alt="Node >= 20" src="https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white">
   <img alt="Playwright" src="https://img.shields.io/badge/playwright-1.62-2EAD33?logo=playwright&logoColor=white">
   <img alt="gRPC" src="https://img.shields.io/badge/gRPC-1.85-244c5a?logo=google&logoColor=white">
@@ -47,7 +48,7 @@ No paid Castle API. No bundled Chromium. No token replay.
 | 🏷️ **Clear statuses** | `OK`, `CODE_REQUIRED`, `BAD_PASSWORD`, `NOT_FOUND`, `LIMITED`, `SUSPENDED`, `RATE_LIMITED`, `UNKNOWN`, `ERROR`. |
 | ♻️ **Resumable**      | `--skip` reads a previous results file so 2FA/bad-password/known accounts are not retried.                      |
 | 🧪 **Tested**         | Unit tests for CSV, statuses, skip logic and batch output; CI on Node 20 and 22.                                |
-| 🐳 **Docker**         | A Chrome-equipped image and `docker compose` example.                                                           |
+| 🐳 **Docker**         | A Chrome-equipped image, GHCR publishing and a `docker compose` example.                                        |
 
 ## How it works
 
@@ -211,7 +212,16 @@ CLI flags are documented in [`docs/cli.md`](docs/cli.md). The important ones:
 
 ## Docker
 
-The image has Google Chrome and the `--no-sandbox` container setting:
+Pull the published image:
+
+```bash
+docker pull ghcr.io/vaproh/castle-solver:latest
+docker run --rm -p 50051:50051 ghcr.io/vaproh/castle-solver:latest
+```
+
+Tags: `latest` and `main` from the default branch, `0.1.1`, `0.1` and `v0.1.1` from the release tag. The image has Google Chrome and the `--no-sandbox` container setting.
+
+Build it locally:
 
 ```bash
 docker build -t castle-solver .

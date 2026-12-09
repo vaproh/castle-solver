@@ -12,7 +12,6 @@ describe.skipIf(!enabled || !login || !password)('browser integration', () => {
       headless: true,
       timeoutMs: 150_000,
     });
-    console.log(`status=${result.status} message=${result.message} elapsed=${result.elapsedMs}ms`);
     expect(result.status).not.toBe(STATUS.ERROR);
   }, 180_000);
 });

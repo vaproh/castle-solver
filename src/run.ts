@@ -49,7 +49,7 @@ export async function runBatch(
         twid: result.twid,
       });
     }
-    log(`${i + 1}/${pairs.length} ${pair.login} => ${result.status} :: ${result.message}`);
+    log(`${i + 1}/${pairs.length} => ${result.status}`);
     if (result.status === STATUS.LIMITED || result.status === STATUS.RATE_LIMITED) {
       log('stopping: X limited this client/IP');
       break;
